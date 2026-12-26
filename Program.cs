@@ -1,3 +1,6 @@
+using ClinicSystem_Part01.Context;
+using Microsoft.EntityFrameworkCore;
+
 namespace ClinicSystem_Part01
 {
     public class Program
@@ -13,6 +16,11 @@ namespace ClinicSystem_Part01
 
             //builder.Services.AddOpenApi();
             builder.Services.AddSwaggerGen();
+
+            builder.Services.AddDbContext<ClinicDbContext>(config =>
+            {
+                config.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
 
             var app = builder.Build();
 
