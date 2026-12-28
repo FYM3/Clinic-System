@@ -1,4 +1,6 @@
 using ClinicSystem_Part01.Context;
+using ClinicSystem_Part01.Repositories.Classes;
+using ClinicSystem_Part01.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClinicSystem_Part01
@@ -21,6 +23,8 @@ namespace ClinicSystem_Part01
             {
                 config.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
+
+            builder.Services.AddScoped(typeof(IGenericRepository<,>), typeof(GenericRepository<,>));
 
             var app = builder.Build();
 
